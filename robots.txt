@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://geo-scout.ge/sitemap.xml
