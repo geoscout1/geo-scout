@@ -391,7 +391,7 @@ footer a:hover{color:#fff}
   const draw=list=>{document.getElementById('vids').innerHTML=list.map(x=>{const id=x.u.split('v=')[1];const img=x.img||`../thumbs/t-${id}.webp`;return `<a class="vid" href="${esc(x.u)}" target="_blank" rel="noopener"><div class="th"><img src="${esc(img)}" alt="${esc(x.n)}" loading="lazy"><div class="play"></div>${x.l?`<i>${esc(x.l)}</i>`:''}</div><div class="tx"><h3>${esc(x.n)}</h3><span>${esc(x.p)}${x.c?' · '+esc(x.c):''}</span></div></a>`}).join('')};
   draw(videos);
   const CH="UCQP1THqTdJ-u30zcqrgZZdA";
-  const feed="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+CH);
+  const feed="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+CH+"&h="+Math.floor(Date.now()/36e5));
   const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
   fetch(feed,{signal:ctl.signal}).then(r=>r.json()).then(d=>{
     const items=(d.items||[]).filter(i=>/watch\?v=/.test(i.link)).slice(0,6);

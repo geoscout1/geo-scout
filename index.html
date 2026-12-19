@@ -394,7 +394,7 @@ footer a:hover{color:#fff}
   draw(videos);
   // ბოლო ვიდეოები ავტომატურად, YouTube არხის RSS-დან. თუ ვერ ჩაიტვირთა, ზემოთ ჩამოთვლილი 6 ვიდეო რჩება
   const CH="UCQP1THqTdJ-u30zcqrgZZdA";
-  const feed="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+CH);
+  const feed="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id="+CH+"&h="+Math.floor(Date.now()/36e5));
   const ctl=new AbortController();setTimeout(()=>ctl.abort(),6000);
   fetch(feed,{signal:ctl.signal}).then(r=>r.json()).then(d=>{
     const items=(d.items||[]).filter(i=>/watch\?v=/.test(i.link)).slice(0,6);
